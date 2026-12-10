@@ -1,0 +1,30 @@
+/* Right-to-left adjustments, applied when <html dir="rtl"> (Arabic locales). */
+[dir='rtl'] body {
+  text-align: right;
+}
+
+/* Tailwind space-x-* uses margin-left on siblings; mirror it in RTL. */
+[dir='rtl'] [class*='space-x-'] {
+  --tw-space-x-reverse: 1;
+}
+
+/* Theme custom CSS forces left alignment on the hero and rich text; flip it. */
+[dir='rtl'] .hero-banner h1,
+[dir='rtl'] .hero-banner .text-center,
+[dir='rtl'] .hero-banner .ck-content p,
+[dir='rtl'] main .rich-text h2,
+[dir='rtl'] main .rich-text h2 + p {
+  text-align: right !important;
+}
+
+/* Directional arrows and chevrons should point the other way. */
+[dir='rtl'] .lucide-chevron-right,
+[dir='rtl'] .lucide-chevron-left,
+[dir='rtl'] .lucide-arrow-right,
+[dir='rtl'] .lucide-arrow-left,
+[dir='rtl'] button[aria-label='Previous'] svg,
+[dir='rtl'] button[aria-label='Next'] svg,
+[dir='rtl'] .swiper-button-next,
+[dir='rtl'] .swiper-button-prev {
+  transform: scaleX(-1);
+}

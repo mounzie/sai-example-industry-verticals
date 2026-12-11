@@ -11,6 +11,17 @@ SharedFields:
   Hint: __Shared revision
   Value: "81acc5c3-4e17-46a6-a5a7-dbb64a2d02e3"
 Languages:
+- Language: "ar-EG"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261211T120000Z
+    - ID: "68c2a603-f98e-42a3-be2d-dd70598c2a63"
+      Hint: Link
+      Value: |
+        <link linktype="external" url="#" text="الشروط والأحكام" />
 - Language: en
   Versions:
   - Version: 1

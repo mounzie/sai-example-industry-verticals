@@ -4,6 +4,21 @@ Parent: "527f45ec-69b1-43ce-936e-23b3f5bf8fd0"
 Template: "d885df8c-b2d6-4007-b34b-2bbafb527304"
 Path: "/sitecore/content/industry-verticals/skywings/Presentation/Partial Designs/Header/Data/Image 1"
 Languages:
+- Language: "ar-EG"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261211T120000Z
+    - ID: "57caf172-ce57-4e48-b3a1-46f8aea71c08"
+      Hint: Image
+      Value: |
+        <Image height="88" src="https://media.sitecorecloud.io/api/media/v2/delivery/4cd6c74f-f7e9-452b-cd3f-08ddf66805ee/content/4a2a9118683342e481cee3ca2c227617?transform=true&amp;format=auto&amp;width=284&amp;height=178" dam-id="KifivdyBTQuHWaqDnqweZg" thumbnailsrc="https://media.sitecorecloud.io/api/media/v2/delivery/4cd6c74f-f7e9-452b-cd3f-08ddf66805ee/content/4a2a9118683342e481cee3ca2c227617?transform=true&amp;format=auto&amp;width=284&amp;height=178" width="140" dam-content-type="Image" alt="شعار دائرة الاقتصاد والسياحة" />
+    - ID: "75fbf1b1-e7c5-494b-9633-693909f79425"
+      Hint: TargetUrl
+      Value: |
+        <link linktype="internal" id="9b577491-9b01-4fe5-a4a1-ba193bb3bf81" anchor="" querystring="" target="" class="" text="" title=""/>
 - Language: en
   Versions:
   - Version: 1

@@ -4,6 +4,21 @@ Parent: "f11ce250-55d5-4e2a-9496-d22de4cefdfe"
 Template: "4369b92a-53f5-4fe4-bf3b-bae965133a61"
 Path: "/sitecore/content/industry-verticals/skywings/Data/IconLinkLists/Footer Contact IconLinks/IconLink 2"
 Languages:
+- Language: "ar-EG"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261211T120000Z
+    - ID: "c46424c6-a7ef-4f70-9ff5-5cbfb196faa7"
+      Hint: Link
+      Value: |
+        <link linktype="external" url="#" text="support@skywings.com" />
+    - ID: "f4dc9dd1-fbf8-4b66-8b07-4a6d25acb012"
+      Hint: IconName
+      Value: |
+        Mail
 - Language: en
   Versions:
   - Version: 1

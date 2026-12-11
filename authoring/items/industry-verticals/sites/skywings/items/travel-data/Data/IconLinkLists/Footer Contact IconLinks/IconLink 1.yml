@@ -9,6 +9,21 @@ SharedFields:
   Hint: __Originator
   Value: "{46AC9BB0-B290-46A5-A9EE-2528B929A8CA}"
 Languages:
+- Language: "ar-EG"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261211T120000Z
+    - ID: "c46424c6-a7ef-4f70-9ff5-5cbfb196faa7"
+      Hint: Link
+      Value: |
+        <link linktype="external" url="#" text="+1 (555) 123-4567" />
+    - ID: "f4dc9dd1-fbf8-4b66-8b07-4a6d25acb012"
+      Hint: IconName
+      Value: |
+        Phone
 - Language: en
   Versions:
   - Version: 1

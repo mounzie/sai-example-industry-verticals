@@ -12,6 +12,45 @@ SharedFields:
   Hint: __Shared revision
   Value: "3e227351-eaca-430d-8f91-2bcb4d93e056"
 Languages:
+- Language: "ar-EG"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261211T120000Z
+    - ID: "40096e29-7ffe-4148-902f-2e64d17f3f2b"
+      Hint: TitleThree
+      Value: |
+        معلومات التواصل
+    - ID: "5894222a-d687-4fc4-ad5e-2ee852172011"
+      Hint: CookiesText
+      Value: |
+        <link linktype="external" url="#" text="ملفات تعريف الارتباط" />
+    - ID: "6e545c55-70f1-49ef-b75f-e10257f0845a"
+      Hint: Description
+      Value: |
+        <div class="ck-content"><p>شريكك الموثوق لسفر جوي مريح وآمن حول العالم.</p></div>
+    - ID: "775b58bb-13a1-426d-86e5-765ad797e407"
+      Hint: TitleOne
+      Value: |
+        روابط سريعة
+    - ID: "79d2d2a7-b0d5-421c-89fb-b7d040f56d26"
+      Hint: CopyrightText
+      Value: |
+        © 2025 سكاي وينجز. جميع الحقوق محفوظة.
+    - ID: "9f2b5ebe-6b3a-4128-b6e9-6b7adf4e86da"
+      Hint: PolicyText
+      Value: |
+        <link linktype="external" url="#" text="الخصوصية" />
+    - ID: "d12db112-ac8e-4701-9186-1c25d7c2c148"
+      Hint: TitleTwo
+      Value: |
+        الدعم
+    - ID: "ff56e380-2171-49bf-a693-84ee1bc9413b"
+      Hint: TermsText
+      Value: |
+        <link linktype="external" url="#" text="الشروط" />
 - Language: en
   Versions:
   - Version: 1

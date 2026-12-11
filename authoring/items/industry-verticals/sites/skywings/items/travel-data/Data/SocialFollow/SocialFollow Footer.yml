@@ -4,6 +4,29 @@ Parent: "da798344-7bcc-4211-85b7-163aa5be3650"
 Template: "f6930608-d385-4c04-9bb1-6d1053448867"
 Path: "/sitecore/content/industry-verticals/skywings/Data/SocialFollow/SocialFollow Footer"
 Languages:
+- Language: "ar-EG"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "20c5fd56-620f-43ea-9ac9-962a19ff4615"
+      Hint: FacebookLink
+      Value: |
+        <link linktype="external" url="https://www.facebook.com/" />
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261211T120000Z
+    - ID: "2b18a275-2d1e-4a45-81d2-4651c25697b3"
+      Hint: InstagramLink
+      Value: |
+        <link linktype="external" url="https://www.instagram.com/" />
+    - ID: "4c020db1-8c7e-4576-9fad-2c44483c5954"
+      Hint: TwitterLink
+      Value: |
+        <link linktype="external" url="https://x.com/" />
+    - ID: "82a5236e-7ffe-45e4-a987-437a3e9ed5fe"
+      Hint: YoutubeLink
+      Value: |
+        <link linktype="external" url="https://www.youtube.com/" />
 - Language: en
   Versions:
   - Version: 1

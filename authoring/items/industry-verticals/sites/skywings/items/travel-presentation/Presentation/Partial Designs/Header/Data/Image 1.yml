@@ -14,7 +14,7 @@ Languages:
     - ID: "57caf172-ce57-4e48-b3a1-46f8aea71c08"
       Hint: Image
       Value: |
-        <Image height="88" src="https://media.sitecorecloud.io/api/media/v2/delivery/4cd6c74f-f7e9-452b-cd3f-08ddf66805ee/content/4a2a9118683342e481cee3ca2c227617?transform=true&amp;format=auto&amp;width=284&amp;height=178" dam-id="KifivdyBTQuHWaqDnqweZg" thumbnailsrc="https://media.sitecorecloud.io/api/media/v2/delivery/4cd6c74f-f7e9-452b-cd3f-08ddf66805ee/content/4a2a9118683342e481cee3ca2c227617?transform=true&amp;format=auto&amp;width=284&amp;height=178" width="140" dam-content-type="Image" alt="شعار دائرة الاقتصاد والسياحة" />
+        <image mediaid="b7c076b3-0e53-4c76-98d5-2fed3691fd10" />
     - ID: "75fbf1b1-e7c5-494b-9633-693909f79425"
       Hint: TargetUrl
       Value: |

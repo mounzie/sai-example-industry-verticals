@@ -13,6 +13,7 @@ SkyWings Home Approval
 │   ├── Approve ────────────► Approved
 │   └── Reject  ────────────► Draft
 └── Approved  (final, publishable)
+    └── Auto Publish  (Home + its datasources)
 ```
 
 ## Set it up in the Content Editor
@@ -37,7 +38,12 @@ Sign in as an administrator.
 
    Leaving **Suppress Comment** unticked shows a comment box where the reviewer can give a reason.
    The comment is optional.
-4. **Attach the workflow to SkyWings Home only.**
+4. **Publish on approval.** Right-click **Approved**, choose **Insert → Action**, name it
+   `Auto Publish`, and set:
+   - **Type** = `Sitecore.Workflows.Simple.PublishAction, Sitecore.Kernel`
+   - **Parameters** = `deep=0&related=1&smart=1`. `deep=0` publishes Home only, not every child
+     page, and `related=1` also publishes its datasources.
+5. **Attach the workflow to SkyWings Home only.**
    1. Open `/sitecore/content/industry-verticals/skywings/Home`.
    2. Turn on **View → Standard fields**.
    3. In the **Workflow** section, set:
@@ -59,7 +65,7 @@ can run it more than once safely.
 1. Open SkyWings **Home** in Pages and make an edit. The page is now in **Draft**.
 2. Click **Actions → Submit**. The page moves to **Awaiting Approval**.
 3. The reviewer clicks **Approve** or **Reject** and can type a reason in **Comment**.
-   - **Approve** moves the page to **Approved**, ready to publish.
+   - **Approve** moves the page to **Approved** and publishes it automatically.
    - **Reject** sends it back to **Draft**.
 4. To see who did what and why, select Home in the Content Editor and open **Review → History**.
 
@@ -78,5 +84,3 @@ can run it more than once safely.
   ```
 - **Limit who can approve:** remove the `Workflow Command Execute` right on **Approve** and
   **Reject** for the authors' role.
-- **Publish on approval:** add an Action under **Approved** with Type
-  `Sitecore.Workflows.Simple.PublishAction, Sitecore.Kernel` and Parameters `deep=0&smart=1`.

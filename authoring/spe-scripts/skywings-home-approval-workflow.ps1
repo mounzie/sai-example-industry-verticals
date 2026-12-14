@@ -12,6 +12,7 @@
           Approve          -> Approved
           Reject           -> Draft
         Approved           (final state: publishable)
+          Auto Publish     (publishes Home + its datasources, not child pages)
 
     Then it attaches the workflow to /sitecore/content/industry-verticals/skywings/Home only.
     The shared Page template is not touched, so the other industry-vertical sites are unaffected.
@@ -95,6 +96,13 @@ Set-ItemFields $reject  @{ "Next state" = $draft.ID.ToString();    "Suppress Com
 # Sort order: Approve before Reject in the UI.
 Set-ItemFields $approve @{ "__Sortorder" = "100" }
 Set-ItemFields $reject  @{ "__Sortorder" = "200" }
+
+# Publish when approved. deep=0 = Home only (not every child page); related=1 = its datasources too.
+$autoPublish = Get-OrNewItem $approved.Paths.FullPath "Auto Publish" "System/Workflow/Action"
+Set-ItemFields $autoPublish @{
+    "Type"       = "Sitecore.Workflows.Simple.PublishAction, Sitecore.Kernel"
+    "Parameters" = "deep=0&related=1&smart=1"
+}
 
 Write-Host "3/3 Attach workflow to SkyWings Home"
 $targetStateId = if ($StartLatestVersionInDraft) { $draft.ID } else { $approved.ID }

@@ -1,5 +1,5 @@
 <#
-    SkyWings Home - approval workflow (Submit -> Approve / Reject, with a reason)
+    SkyWings Home - approval workflow (Submit -> Approve / Reject, comment optional)
 
     Run in SitecoreAI (XM Cloud) Content Editor > Desktop > PowerShell ISE, as an administrator.
     The script is idempotent: running it again updates the existing items instead of duplicating them.
@@ -9,17 +9,18 @@
         Draft              (initial state)
           Submit           -> Awaiting Approval
         Awaiting Approval
-          Approve          -> Approved   (+ Require Reason action)
-          Reject           -> Draft      (+ Require Reason action)
+          Approve          -> Approved
+          Reject           -> Draft
         Approved           (final state: publishable)
 
     Then it attaches the workflow to /sitecore/content/industry-verticals/skywings/Home only.
     The shared Page template is not touched, so the other industry-vertical sites are unaffected.
 
-    Every command prompts for a comment (Suppress Comment = off). The "Require Reason" action
-    rejects an Approve or Reject that has an empty comment. It needs the RequireReasonAction class
-    from authoring/platform to be deployed. Set $AddRequireReasonAction to $false to skip it, and
-    the comment is then prompted for but optional.
+    Every command shows a comment box (Suppress Comment = off), so reviewers are asked for a
+    reason. The comment is optional.
+
+    Optional: the same setup can be done by hand in the Content Editor; see
+    skywings-home-approval-workflow.md.
 #>
 
 $ErrorActionPreference = "Stop"
@@ -28,8 +29,6 @@ $ErrorActionPreference = "Stop"
 $WorkflowName           = "SkyWings Home Approval"
 $WorkflowsRoot          = "master:/sitecore/system/Workflows"
 $HomePath               = "master:/sitecore/content/industry-verticals/skywings/Home"
-$AddRequireReasonAction = $true
-$RequireReasonType      = "Project.IndustryVerticals.Workflows.RequireReasonAction, XmCloudNextJsStarter"
 
 # $false (default, safe): versions that already exist are marked Approved, so the live Home page
 #   stays publishable. The next edit in Pages creates a new version in Draft automatically.
@@ -70,7 +69,7 @@ function Set-ItemFields {
     }
 }
 
-Write-Host "1/4 Workflow and states"
+Write-Host "1/3 Workflow and states"
 $workflow = Get-OrNewItem $WorkflowsRoot $WorkflowName $templates.Workflow
 $wfPath   = $workflow.Paths.FullPath
 
@@ -83,12 +82,12 @@ Set-ItemFields $draft    @{ "Final" = "" }
 Set-ItemFields $awaiting @{ "Final" = "" }
 Set-ItemFields $approved @{ "Final" = "1" }
 
-Write-Host "2/4 Commands"
+Write-Host "2/3 Commands"
 $submit  = Get-OrNewItem $draft.Paths.FullPath    "Submit"  $templates.Command
 $approve = Get-OrNewItem $awaiting.Paths.FullPath "Approve" $templates.Command
 $reject  = Get-OrNewItem $awaiting.Paths.FullPath "Reject"  $templates.Command
 
-# "Suppress Comment" cleared = the user is always asked for a comment (the reason).
+# "Suppress Comment" cleared = a comment box is shown (optional).
 Set-ItemFields $submit  @{ "Next state" = $awaiting.ID.ToString(); "Suppress Comment" = "" }
 Set-ItemFields $approve @{ "Next state" = $approved.ID.ToString(); "Suppress Comment" = "" }
 Set-ItemFields $reject  @{ "Next state" = $draft.ID.ToString();    "Suppress Comment" = "" }
@@ -97,19 +96,7 @@ Set-ItemFields $reject  @{ "Next state" = $draft.ID.ToString();    "Suppress Com
 Set-ItemFields $approve @{ "__Sortorder" = "100" }
 Set-ItemFields $reject  @{ "__Sortorder" = "200" }
 
-Write-Host "3/4 Require Reason actions"
-foreach ($command in @($approve, $reject)) {
-    $existing = Get-Item -Path "$($command.Paths.FullPath)/Require Reason" -ErrorAction SilentlyContinue
-    if ($AddRequireReasonAction) {
-        $action = Get-OrNewItem $command.Paths.FullPath "Require Reason" $templates.Action
-        Set-ItemFields $action @{ "Type" = $RequireReasonType }
-    } elseif ($existing) {
-        $existing | Remove-Item -Permanently
-        Write-Host "  removed  $($existing.Paths.FullPath)" -ForegroundColor Yellow
-    }
-}
-
-Write-Host "4/4 Attach workflow to SkyWings Home"
+Write-Host "3/3 Attach workflow to SkyWings Home"
 $targetStateId = if ($StartLatestVersionInDraft) { $draft.ID } else { $approved.ID }
 $homeVersions = Get-Item -Path $HomePath -Language *
 foreach ($homeVersion in $homeVersions) {
@@ -123,4 +110,4 @@ foreach ($homeVersion in $homeVersions) {
 
 Write-Host ""
 Write-Host "Done. Workflow ID: $($workflow.ID)" -ForegroundColor Green
-Write-Host "Edit Home in Pages, then use Actions > Submit, then Approve or Reject with a reason."
+Write-Host "Edit Home in Pages, then use Actions > Submit, then Approve or Reject (comment optional)."

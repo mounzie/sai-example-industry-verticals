@@ -7,22 +7,28 @@ import {
 } from '@sitecore-content-sdk/nextjs/codegen';
 // end of built-in imports
 
-import { Link, Text, useSitecore, RichText, Image, Placeholder, NextImage, DateField, withDatasourceCheck, CdpHelper } from '@sitecore-content-sdk/nextjs';
-import { useMemo, useState, useCallback, useRef, useEffect } from 'react';
+import { jsx, Fragment, jsxs } from 'react/jsx-runtime';
+import { Link, Text, useSitecore, DateField, NextImage, RichText, Image, Placeholder, withDatasourceCheck, CdpHelper } from '@sitecore-content-sdk/nextjs';
+import { useMemo, useCallback, useEffect, useRef, useState, useLayoutEffect } from 'react';
 import React from 'react';
 import Head from 'next/head';
 import { faFacebookF, faInstagram, faLinkedinIn, faTwitter, faYoutube } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { ArrowRight, Share2, ChevronLeft, Calendar, User, LoaderCircle, ChevronRight, ArrowLeft, X, Menu, Search, Activity, Thermometer, TrendingDown, TrendingUp, Unplug, Zap, Loader2, Bookmark } from 'lucide-react';
+import { SmcCountdown } from 'src/components/non-sitecore/SmcCountdown';
+import { ArrowRight, Share2, ChevronLeft, Calendar, User, LoaderCircle, ChevronRight, ArrowLeft, X, Activity, Thermometer, TrendingDown, TrendingUp, Unplug, Zap, Loader2, Bookmark } from 'lucide-react';
 import Link_a258c208ba01265ca0aa9c7abae745cc7141aa63 from 'next/link';
 import { useI18n } from 'next-localization';
-import { useSearchParams, usePathname, useRouter } from 'next/navigation';
+import { useSearchParams, usePathname, useRouter as useRouter_38d453563358e259e30871f8ef5a0334c186c57e } from 'next/navigation';
 import QuestionsAnswers from 'src/components/non-sitecore/search/QuestionsAnswers';
 import SearchResultsWidget from 'src/components/non-sitecore/search/SearchResultsComponent';
 import { SEARCH_WIDGET_ID, HIGHLIGHTED_ARTICLES_RFKID, DEFAULT_IMG_URL, PREVIEW_WIDGET_ID, HOMEHIGHLIGHTED_WIDGET_ID } from '@/constants/search';
 import { LayoutStyles } from '@/types/styleFlags';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shadcn/components/ui/dropdown-menu';
 import { EmailIcon, EmailShareButton, FacebookIcon, FacebookShareButton, LinkedinIcon, LinkedinShareButton, PinterestIcon, PinterestShareButton, TwitterIcon, TwitterShareButton } from 'react-share';
+import clsx from 'clsx';
+import { useRouter } from 'next/router';
+import { iaItems, useIaLabels, useIaCarousel } from 'src/components/non-sitecore/iaShared';
+import { IaIcon } from 'src/components/non-sitecore/IaIcon';
 import { useScreenWidth } from '@/hooks/useScreenWidth';
 import { ChartTooltip, ChartTooltipContent, ChartContainer } from '@/shadcn/components/ui/chart';
 import { ResponsiveContainer, CartesianGrid, Line, Area, LineChart, AreaChart, XAxis, YAxis } from 'recharts';
@@ -48,10 +54,10 @@ import { useClickAway } from '@/hooks/useClickAway';
 import { useStopResponsiveTransition } from '@/hooks/useStopResponsiveTransition';
 import { extractMediaUrl } from '@/helpers/extractMediaUrl';
 import { getLinkContent, getLinkField, isNavLevel, isNavRootItem, prepareFields } from '@/helpers/navHelpers';
-import clsx from 'clsx';
 import { isParamEnabled } from '@/helpers/isParamEnabled';
 import { Drawer, DrawerTrigger, DrawerContent, DrawerClose } from '@/shadcn/components/ui/drawer';
-import PreviewSearch_938f3b0320996fc3fe6ab3d953daf2e708e085ca from 'src/components/non-sitecore/search/PreviewSearch';
+import { IaCarouselControls } from 'src/components/non-sitecore/IaCarouselControls';
+import { IaHeaderBar } from 'src/components/non-sitecore/IaHeaderBar';
 import { filterStyle, generateChartData } from '@/helpers/chartDataHelper';
 import { Chart } from 'src/components/non-sitecore/Chart';
 import { GRID_SUPPLY_DEMAND_CHART_DATA, GRID_SYSTEMWIDE_DATA } from 'src/components/grid-demand/gridChartData';
@@ -60,8 +66,10 @@ import { GRID_CONDITIONS_DATA } from 'src/components/grid-conditions/gridData';
 import client from 'lib/sitecore-client';
 import * as FEAAS from '@sitecore-feaas/clientside/react';
 import nextConfig from 'next.config';
-import { pageView } from '@sitecore-cloudsdk/events/browser';
+import { pageView } from '@sitecore-content-sdk/events';
 import config from 'sitecore.config';
+import { bupaItems, useBupaLabels, bupaLines } from 'src/components/non-sitecore/bupaShared';
+import { BupaIcon } from 'src/components/non-sitecore/BupaIcon';
 import { getArticlesCountsByCategory } from '@/helpers/articleHelpers';
 import InfiniteScroll from '@/shadcn/components/ui/infiniteScroll';
 import ArticleCard_2b7ae43f25929cd39fbab4486697d9aba5387223 from 'src/components/non-sitecore/ArticleCard';
@@ -70,16 +78,24 @@ import SocialShare from 'src/components/non-sitecore/SocialShare';
 
 const importMap = [
   {
+    module: 'react/jsx-runtime',
+    exports: [
+      { name: 'jsx', value: jsx },
+      { name: 'Fragment', value: Fragment },
+      { name: 'jsxs', value: jsxs },
+    ]
+  },
+  {
     module: '@sitecore-content-sdk/nextjs',
     exports: [
       { name: 'Link', value: Link },
       { name: 'Text', value: Text },
       { name: 'useSitecore', value: useSitecore },
+      { name: 'DateField', value: DateField },
+      { name: 'NextImage', value: NextImage },
       { name: 'RichText', value: RichText },
       { name: 'Image', value: Image },
       { name: 'Placeholder', value: Placeholder },
-      { name: 'NextImage', value: NextImage },
-      { name: 'DateField', value: DateField },
       { name: 'withDatasourceCheck', value: withDatasourceCheck },
       { name: 'CdpHelper', value: CdpHelper },
     ]
@@ -88,10 +104,11 @@ const importMap = [
     module: 'react',
     exports: [
       { name: 'useMemo', value: useMemo },
-      { name: 'useState', value: useState },
       { name: 'useCallback', value: useCallback },
-      { name: 'useRef', value: useRef },
       { name: 'useEffect', value: useEffect },
+      { name: 'useRef', value: useRef },
+      { name: 'useState', value: useState },
+      { name: 'useLayoutEffect', value: useLayoutEffect },
       { name: 'default', value: React },
     ]
   },
@@ -118,6 +135,12 @@ const importMap = [
     ]
   },
   {
+    module: 'src/components/non-sitecore/SmcCountdown',
+    exports: [
+      { name: 'SmcCountdown', value: SmcCountdown },
+    ]
+  },
+  {
     module: 'lucide-react',
     exports: [
       { name: 'ArrowRight', value: ArrowRight },
@@ -129,8 +152,6 @@ const importMap = [
       { name: 'ChevronRight', value: ChevronRight },
       { name: 'ArrowLeft', value: ArrowLeft },
       { name: 'X', value: X },
-      { name: 'Menu', value: Menu },
-      { name: 'Search', value: Search },
       { name: 'Activity', value: Activity },
       { name: 'Thermometer', value: Thermometer },
       { name: 'TrendingDown', value: TrendingDown },
@@ -158,7 +179,7 @@ const importMap = [
     exports: [
       { name: 'useSearchParams', value: useSearchParams },
       { name: 'usePathname', value: usePathname },
-      { name: 'useRouter', value: useRouter },
+      { name: 'useRouter', value: useRouter_38d453563358e259e30871f8ef5a0334c186c57e },
     ]
   },
   {
@@ -211,6 +232,32 @@ const importMap = [
       { name: 'PinterestShareButton', value: PinterestShareButton },
       { name: 'TwitterIcon', value: TwitterIcon },
       { name: 'TwitterShareButton', value: TwitterShareButton },
+    ]
+  },
+  {
+    module: 'clsx',
+    exports: [
+      { name: 'default', value: clsx },
+    ]
+  },
+  {
+    module: 'next/router',
+    exports: [
+      { name: 'useRouter', value: useRouter },
+    ]
+  },
+  {
+    module: 'src/components/non-sitecore/iaShared',
+    exports: [
+      { name: 'iaItems', value: iaItems },
+      { name: 'useIaLabels', value: useIaLabels },
+      { name: 'useIaCarousel', value: useIaCarousel },
+    ]
+  },
+  {
+    module: 'src/components/non-sitecore/IaIcon',
+    exports: [
+      { name: 'IaIcon', value: IaIcon },
     ]
   },
   {
@@ -401,12 +448,6 @@ const importMap = [
     ]
   },
   {
-    module: 'clsx',
-    exports: [
-      { name: 'default', value: clsx },
-    ]
-  },
-  {
     module: '@/helpers/isParamEnabled',
     exports: [
       { name: 'isParamEnabled', value: isParamEnabled },
@@ -422,9 +463,15 @@ const importMap = [
     ]
   },
   {
-    module: 'src/components/non-sitecore/search/PreviewSearch',
+    module: 'src/components/non-sitecore/IaCarouselControls',
     exports: [
-      { name: 'default', value: PreviewSearch_938f3b0320996fc3fe6ab3d953daf2e708e085ca },
+      { name: 'IaCarouselControls', value: IaCarouselControls },
+    ]
+  },
+  {
+    module: 'src/components/non-sitecore/IaHeaderBar',
+    exports: [
+      { name: 'IaHeaderBar', value: IaHeaderBar },
     ]
   },
   {
@@ -478,7 +525,7 @@ const importMap = [
     ]
   },
   {
-    module: '@sitecore-cloudsdk/events/browser',
+    module: '@sitecore-content-sdk/events',
     exports: [
       { name: 'pageView', value: pageView },
     ]
@@ -487,6 +534,20 @@ const importMap = [
     module: 'sitecore.config',
     exports: [
       { name: 'default', value: config },
+    ]
+  },
+  {
+    module: 'src/components/non-sitecore/bupaShared',
+    exports: [
+      { name: 'bupaItems', value: bupaItems },
+      { name: 'useBupaLabels', value: useBupaLabels },
+      { name: 'bupaLines', value: bupaLines },
+    ]
+  },
+  {
+    module: 'src/components/non-sitecore/BupaIcon',
+    exports: [
+      { name: 'BupaIcon', value: BupaIcon },
     ]
   },
   {

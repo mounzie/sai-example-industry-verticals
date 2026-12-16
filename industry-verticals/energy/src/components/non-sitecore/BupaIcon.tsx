@@ -1,4 +1,4 @@
-import React, { JSX } from 'react';
+import { JSX } from 'react';
 
 // Line icons for the Bupa Arabia components. Authors pick one by name in an Icon field
 // (e.g. "shield" on a Bupa Feature, "linkedin" on a social Bupa Link).

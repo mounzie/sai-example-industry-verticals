@@ -1,6 +1,6 @@
 'use client';
 
-import React, { JSX, useEffect, useState } from 'react';
+import { JSX, useEffect, useState } from 'react';
 
 type SmcCountdownProps = {
   /** ISO date string the countdown runs to */

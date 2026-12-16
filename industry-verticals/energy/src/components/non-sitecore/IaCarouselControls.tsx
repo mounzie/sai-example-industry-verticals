@@ -1,4 +1,4 @@
-import React, { JSX } from 'react';
+import { JSX } from 'react';
 import clsx from 'clsx';
 import { IaIcon } from './IaIcon';
 

@@ -1,4 +1,4 @@
-import React, { JSX } from 'react';
+import { JSX } from 'react';
 
 // Outline icons used across the IA components, matching ia.gov.sa's line style.
 // Authors pick one by name (e.g. in an IA Service's Icon field).

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { JSX, useLayoutEffect, useRef, useState } from 'react';
+import { JSX, useLayoutEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import Link from 'next/link';
 import { useRouter } from 'next/router';

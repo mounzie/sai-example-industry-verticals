@@ -78,6 +78,13 @@ const nextConfig = {
 
   webpack: (config, options) => {
     if (!options.isServer) {
+      // Content SDK 2.5 pulls node-only helpers (fs, child_process) into the Pages Router client graph;
+      // they never run in the browser, so tell webpack not to bundle them.
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        fs: false,
+        child_process: false,
+      };
       // Add a loader to strip out getComponentServerProps from components in the client bundle
       config.module.rules.unshift({
         test: /src\\components\\.*\.tsx$/,

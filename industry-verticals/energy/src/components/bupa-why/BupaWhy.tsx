@@ -1,4 +1,4 @@
-import React, { JSX } from 'react';
+import { JSX } from 'react';
 import { Field, Text as ContentSdkText } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { BupaFeatureFields, bupaItems } from '../non-sitecore/bupaShared';

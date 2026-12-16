@@ -1,6 +1,6 @@
 'use client';
 
-import React, { JSX, KeyboardEvent, useRef, useState } from 'react';
+import { JSX, KeyboardEvent, useRef, useState } from 'react';
 import clsx from 'clsx';
 import {
   Field,

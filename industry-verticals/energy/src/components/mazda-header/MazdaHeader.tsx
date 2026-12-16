@@ -5,6 +5,7 @@ import {
   Link as ContentSdkLink,
   NextImage as ContentSdkImage,
   Text as ContentSdkText,
+  useSitecore,
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import {
@@ -135,6 +136,9 @@ export const Default = (props: MazdaHeaderProps): JSX.Element => {
   const ds = props.fields?.data?.datasource;
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { page } = useSitecore();
+  // The current language label (EN or AR); the LanguageLink field points to the other one
+  const currentLang = (page.locale || 'en').split('-')[0].toUpperCase();
 
   useEffect(() => {
     if (!open) return;
@@ -173,7 +177,7 @@ export const Default = (props: MazdaHeaderProps): JSX.Element => {
                 ))}
               </ul>
               <span className="mazda-header__lang">
-                <span className="mazda-header__lang-current">EN</span>
+                <span className="mazda-header__lang-current">{currentLang}</span>
                 <ContentSdkLink field={mazdaLink(ds.languageLink)} />
               </span>
             </div>

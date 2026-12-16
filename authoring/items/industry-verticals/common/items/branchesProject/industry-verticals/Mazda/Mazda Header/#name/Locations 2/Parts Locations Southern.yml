@@ -1,12 +1,12 @@
 ---
-ID: "b6d48f18-c9d5-59b8-bd54-cd91643bf39d"
-Parent: "aa6dd68b-77bb-52d3-9ae5-ee0fae589f06"
+ID: "e9506b91-89aa-549f-b996-c4c9e80ab78f"
+Parent: "f9627c84-5b8e-527e-9713-b11a9cc96151"
 Template: "fd4b8542-9025-5510-a909-d8008da6e9ad"
-Path: "/sitecore/content/industry-verticals/bupa-arabia/Data/Mazda/Shared/Header/Locations/Parts Locations Southern"
+Path: "/sitecore/templates/Branches/Project/industry-verticals/Mazda/Mazda Header/$name/Locations 2/Parts Locations Southern"
 SharedFields:
 - ID: "ba3f86a2-4a1c-4d78-b63d-91c2779c1b5e"
   Hint: __Sortorder
-  Value: "1500"
+  Value: "500"
 Languages:
 - Language: "en"
   Versions:

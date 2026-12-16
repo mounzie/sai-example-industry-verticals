@@ -22,17 +22,16 @@ SharedFields:
         children {
           results {
             id
-            template { name }
             title: field(name: "Title") { jsonValue }
             utility: field(name: "Utility") { jsonValue }
             children {
               results {
                 id
                 link: field(name: "Link") { jsonValue }
-                subtitle: field(name: "Subtitle") { jsonValue }
                 image: field(name: "Image") { jsonValue }
-                group: field(name: "Group") { jsonValue }
-                description: field(name: "Description") { jsonValue }
+                subtitle: field(name: "Subtitle") { jsonValue }
+                group: field(name: "Group") { value }
+                description: field(name: "Description") { value }
               }
             }
           }

@@ -28,6 +28,11 @@
   letter-spacing: inherit;
 }
 
+/* The site theme colours headings and paragraphs globally; Mazda text follows its section (e.g. white on images) */
+.mazda :is(h1, h2, h3, h4, h5, h6, p) {
+  color: inherit;
+}
+
 .mazda *,
 .mazda *::before,
 .mazda *::after {
@@ -607,6 +612,11 @@
 
 .mazda-split--light {
   color: var(--mazda-white);
+}
+
+.mazda-split--light.mazda-split--background .mazda-split__content-inner,
+.mazda-banner__inner {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
 /* ---------- owners tools ---------- */

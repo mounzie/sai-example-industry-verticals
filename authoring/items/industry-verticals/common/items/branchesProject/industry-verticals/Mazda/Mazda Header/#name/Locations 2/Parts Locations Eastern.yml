@@ -1,12 +1,12 @@
 ---
 ID: "9ed50db3-7f0f-5d50-852a-25d473d4b4b4"
-Parent: "ee1c8156-4dff-5e52-8063-e3af52c91827"
+Parent: "f9627c84-5b8e-527e-9713-b11a9cc96151"
 Template: "fd4b8542-9025-5510-a909-d8008da6e9ad"
-Path: "/sitecore/templates/Branches/Project/industry-verticals/Mazda/Mazda Header/$name/Locations/Parts Locations Eastern"
+Path: "/sitecore/templates/Branches/Project/industry-verticals/Mazda/Mazda Header/$name/Locations 2/Parts Locations Eastern"
 SharedFields:
 - ID: "ba3f86a2-4a1c-4d78-b63d-91c2779c1b5e"
   Hint: __Sortorder
-  Value: "1300"
+  Value: "300"
 Languages:
 - Language: "en"
   Versions:

@@ -17,7 +17,6 @@ import {
   hasText,
   mazdaChecked,
   mazdaChildren,
-  useMazdaEditing,
   mazdaLink,
 } from '../non-sitecore/mazdaShared';
 
@@ -47,7 +46,7 @@ const layoutOf = (links: MazdaMenuLinkChild[]): MenuLayout => {
 const groupLinks = (links: MazdaMenuLinkChild[]) => {
   const groups: { title: string; links: MazdaMenuLinkChild[] }[] = [];
   links.forEach((link) => {
-    const title = link.group?.jsonValue?.value?.trim() ?? '';
+    const title = link.group?.value?.trim() ?? '';
     const last = groups[groups.length - 1];
     if (last && (title === '' || title === last.title)) last.links.push(link);
     else groups.push({ title, links: [link] });
@@ -55,8 +54,24 @@ const groupLinks = (links: MazdaMenuLinkChild[]) => {
   return groups;
 };
 
-const Flyout = ({ menu, editing }: { menu: MazdaMenuChild; editing: boolean }) => {
-  const links = mazdaChildren<MazdaMenuLinkChild>(menu.children);
+type MergedMenu = { id: string; title: MazdaMenuChild['title']; links: MazdaMenuLinkChild[] };
+
+/**
+ * GraphQL `children` returns at most 10 items, so a long menu is stored as consecutive Mazda Menu
+ * items with the same Title (e.g. Locations); they are shown as one menu.
+ */
+const mergeMenus = (menus: MazdaMenuChild[]): MergedMenu[] =>
+  menus.reduce<MergedMenu[]>((acc, menu) => {
+    const links = mazdaChildren<MazdaMenuLinkChild>(menu.children);
+    const last = acc[acc.length - 1];
+    const title = menu.title?.jsonValue?.value?.trim();
+    if (last && title && last.title?.jsonValue?.value?.trim() === title) last.links.push(...links);
+    else acc.push({ id: menu.id, title: menu.title, links });
+    return acc;
+  }, []);
+
+const Flyout = ({ menu }: { menu: MergedMenu }) => {
+  const links = menu.links;
   const layout = layoutOf(links);
 
   if (layout === 'columns') {
@@ -70,12 +85,8 @@ const Flyout = ({ menu, editing }: { menu: MazdaMenuChild; editing: boolean }) =
             {group.title && <h3 className="mazda-flyout__title">{group.title}</h3>}
             {group.links.map((link) => (
               <div key={link.id} className="mazda-flyout__entry">
-                {(hasText(link.description?.jsonValue) || editing) && (
-                  <ContentSdkText
-                    tag="p"
-                    className="mazda-flyout__description"
-                    field={link.description?.jsonValue}
-                  />
+                {link.description?.value?.trim() && (
+                  <p className="mazda-flyout__description">{link.description.value}</p>
                 )}
                 <ContentSdkLink field={mazdaLink(link.link)} className="mazda-flyout__link" />
               </div>
@@ -122,7 +133,6 @@ const chunk = <T,>(arr: T[], size: number): T[][] =>
 export const Default = (props: MazdaHeaderProps): JSX.Element => {
   const { styles, RenderingIdentifier: id } = props.params;
   const ds = props.fields?.data?.datasource;
-  const editing = useMazdaEditing();
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -137,7 +147,7 @@ export const Default = (props: MazdaHeaderProps): JSX.Element => {
 
   const menus = mazdaChildren<MazdaMenuChild>(ds.children);
   const utility = menus.filter((m) => mazdaChecked(m.utility?.jsonValue));
-  const main = menus.filter((m) => !mazdaChecked(m.utility?.jsonValue));
+  const main = mergeMenus(menus.filter((m) => !mazdaChecked(m.utility?.jsonValue)));
   const utilityLinks = utility.flatMap((m) => mazdaChildren<MazdaMenuLinkChild>(m.children));
   const active = main.find((m) => m.id === open);
 
@@ -202,7 +212,7 @@ export const Default = (props: MazdaHeaderProps): JSX.Element => {
       {active && (
         <div className="mazda-flyout" role="region" aria-label={active.title?.jsonValue?.value}>
           <div className="mazda-flyout__inner">
-            <Flyout menu={active} editing={editing} />
+            <Flyout menu={active} />
           </div>
           <button
             type="button"
@@ -219,7 +229,7 @@ export const Default = (props: MazdaHeaderProps): JSX.Element => {
             <details key={menu.id} className="mazda-mobile__group">
               <summary>{menu.title?.jsonValue?.value}</summary>
               <ul>
-                {mazdaChildren<MazdaMenuLinkChild>(menu.children).map((link) => (
+                {menu.links.map((link) => (
                   <li key={link.id}>
                     <ContentSdkLink field={mazdaLink(link.link)} editable={false} />
                   </li>

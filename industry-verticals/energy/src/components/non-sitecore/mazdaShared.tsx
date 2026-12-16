@@ -20,8 +20,9 @@ export type MazdaMenuLinkChild = MazdaChild<{
   link: MazdaGql<LinkField>;
   subtitle: MazdaGql<Field<string>>;
   image: MazdaGql<ImageField>;
-  group: MazdaGql<Field<string>>;
-  description: MazdaGql<Field<string>>;
+  /** Plain values (no jsonValue) keep the header query inside the CM GraphQL cost limit */
+  group: { value?: string } | null;
+  description: { value?: string } | null;
 }>;
 
 export type MazdaMenuChild = MazdaChild<{
@@ -48,7 +49,11 @@ export const mazdaChecked = (field?: Field<boolean | string> | null): boolean =>
 
 export const hasText = (field?: Field<string> | null): boolean => !!field?.value?.toString().trim();
 
-export const hasLink = (field?: LinkField | null): boolean => !!field?.value?.href;
+/** Sitecore stores a cleared external link as "http://"; treat that as empty */
+export const hasLink = (field?: LinkField | null): boolean => {
+  const href = field?.value?.href?.trim();
+  return !!href && href !== 'http://' && href !== 'https://';
+};
 
 export const hasImage = (field?: ImageField | null): boolean => !!field?.value?.src;
 

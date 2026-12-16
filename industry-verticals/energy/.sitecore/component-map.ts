@@ -42,6 +42,13 @@ import * as MazdaSplit from 'src/components/mazda-split/MazdaSplit';
 import * as MazdaSpacer from 'src/components/mazda-spacer/MazdaSpacer';
 import * as MazdaOwnerTools from 'src/components/mazda-owner-tools/MazdaOwnerTools';
 import * as MazdaModelNav from 'src/components/mazda-model-nav/MazdaModelNav';
+import * as MazdaKsaWhy from 'src/components/mazda-ksa-why/MazdaKsaWhy';
+import * as MazdaKsaServices from 'src/components/mazda-ksa-services/MazdaKsaServices';
+import * as MazdaKsaHero from 'src/components/mazda-ksa-hero/MazdaKsaHero';
+import * as MazdaKsaHeader from 'src/components/mazda-ksa-header/MazdaKsaHeader';
+import * as MazdaKsaFooter from 'src/components/mazda-ksa-footer/MazdaKsaFooter';
+import * as MazdaKsaFaq from 'src/components/mazda-ksa-faq/MazdaKsaFaq';
+import * as MazdaKsaApp from 'src/components/mazda-ksa-app/MazdaKsaApp';
 import * as MazdaHero from 'src/components/mazda-hero/MazdaHero';
 import * as MazdaHeader from 'src/components/mazda-header/MazdaHeader';
 import * as MazdaGallery from 'src/components/mazda-gallery/MazdaGallery';
@@ -70,13 +77,6 @@ import * as Features from 'src/components/features/Features';
 import * as ContentBlock from 'src/components/content-block/ContentBlock';
 import * as Container from 'src/components/container/Container';
 import * as ColumnSplitter from 'src/components/column-splitter/ColumnSplitter';
-import * as BupaWhy from 'src/components/bupa-why/BupaWhy';
-import * as BupaServices from 'src/components/bupa-services/BupaServices';
-import * as BupaHero from 'src/components/bupa-hero/BupaHero';
-import * as BupaHeader from 'src/components/bupa-header/BupaHeader';
-import * as BupaFooter from 'src/components/bupa-footer/BupaFooter';
-import * as BupaFaq from 'src/components/bupa-faq/BupaFaq';
-import * as BupaApp from 'src/components/bupa-app/BupaApp';
 import * as ArticleListing from 'src/components/article-listing/ArticleListing';
 import * as ArticleDetails from 'src/components/article-details/ArticleDetails';
 
@@ -120,6 +120,13 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['MazdaSpacer', { ...MazdaSpacer }],
   ['MazdaOwnerTools', { ...MazdaOwnerTools }],
   ['MazdaModelNav', { ...MazdaModelNav }],
+  ['MazdaKsaWhy', { ...MazdaKsaWhy }],
+  ['MazdaKsaServices', { ...MazdaKsaServices, componentType: 'client' }],
+  ['MazdaKsaHero', { ...MazdaKsaHero }],
+  ['MazdaKsaHeader', { ...MazdaKsaHeader, componentType: 'client' }],
+  ['MazdaKsaFooter', { ...MazdaKsaFooter }],
+  ['MazdaKsaFaq', { ...MazdaKsaFaq, componentType: 'client' }],
+  ['MazdaKsaApp', { ...MazdaKsaApp }],
   ['MazdaHero', { ...MazdaHero }],
   ['MazdaHeader', { ...MazdaHeader }],
   ['MazdaGallery', { ...MazdaGallery }],
@@ -148,13 +155,6 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ContentBlock', { ...ContentBlock }],
   ['Container', { ...Container }],
   ['ColumnSplitter', { ...ColumnSplitter }],
-  ['BupaWhy', { ...BupaWhy }],
-  ['BupaServices', { ...BupaServices, componentType: 'client' }],
-  ['BupaHero', { ...BupaHero }],
-  ['BupaHeader', { ...BupaHeader, componentType: 'client' }],
-  ['BupaFooter', { ...BupaFooter }],
-  ['BupaFaq', { ...BupaFaq, componentType: 'client' }],
-  ['BupaApp', { ...BupaApp }],
   ['ArticleListing', { ...ArticleListing }],
   ['ArticleDetails', { ...ArticleDetails }],
 ]);

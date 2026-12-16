@@ -69,8 +69,8 @@ import * as FEAAS from '@sitecore-feaas/clientside/react';
 import nextConfig from 'next.config';
 import { pageView } from '@sitecore-content-sdk/events';
 import config from 'sitecore.config';
-import { bupaItems, useBupaLabels, bupaLines } from 'src/components/non-sitecore/bupaShared';
-import { BupaIcon } from 'src/components/non-sitecore/BupaIcon';
+import { mazdaKsaItems, useMazdaKsaLabels, mazdaKsaLines } from 'src/components/non-sitecore/mazdaKsaShared';
+import { MazdaKsaIcon } from 'src/components/non-sitecore/MazdaKsaIcon';
 import { getArticlesCountsByCategory } from '@/helpers/articleHelpers';
 import InfiniteScroll from '@/shadcn/components/ui/infiniteScroll';
 import ArticleCard_2b7ae43f25929cd39fbab4486697d9aba5387223 from 'src/components/non-sitecore/ArticleCard';
@@ -551,17 +551,17 @@ const importMap = [
     ]
   },
   {
-    module: 'src/components/non-sitecore/bupaShared',
+    module: 'src/components/non-sitecore/mazdaKsaShared',
     exports: [
-      { name: 'bupaItems', value: bupaItems },
-      { name: 'useBupaLabels', value: useBupaLabels },
-      { name: 'bupaLines', value: bupaLines },
+      { name: 'mazdaKsaItems', value: mazdaKsaItems },
+      { name: 'useMazdaKsaLabels', value: useMazdaKsaLabels },
+      { name: 'mazdaKsaLines', value: mazdaKsaLines },
     ]
   },
   {
-    module: 'src/components/non-sitecore/BupaIcon',
+    module: 'src/components/non-sitecore/MazdaKsaIcon',
     exports: [
-      { name: 'BupaIcon', value: BupaIcon },
+      { name: 'MazdaKsaIcon', value: MazdaKsaIcon },
     ]
   },
   {

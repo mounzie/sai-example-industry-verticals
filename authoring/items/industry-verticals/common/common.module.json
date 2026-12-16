@@ -53,7 +53,7 @@
             "allowedPushOperations": "CreateOnly"
           },
           {
-            "path": "/bupa-arabia",
+            "path": "/mazda-ksa",
             "scope": "SingleItem",
             "allowedPushOperations": "CreateOnly"
           }
@@ -301,8 +301,8 @@
         ]
       },
       {
-        "name": "sites-bupa-arabia",
-        "path": "/sitecore/content/industry-verticals/bupa-arabia",
+        "name": "sites-mazda-ksa",
+        "path": "/sitecore/content/industry-verticals/mazda-ksa",
         "rules": [
           {
             "path": "/Media",

@@ -15,4 +15,4 @@ SharedFields:
   Value: 1
 - ID: "1eb8ae32-e190-44a6-968d-ed904c794ebf"
   Hint: Source
-  Value: "query:$site/*[@@name='Data']//*[@@templatename='Bupa Faq']"
+  Value: "query:$site/*[@@name='Data']//*[@@templatename='Bupa Faq Item']"

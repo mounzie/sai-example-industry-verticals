@@ -37,6 +37,16 @@ import * as CardViewSwitcher from 'src/components/non-sitecore/search/CardViewSw
 import * as ArticleHorizontalCard from 'src/components/non-sitecore/search/ArticleHorizontalCard';
 import * as ArticleCard from 'src/components/non-sitecore/search/ArticleCard';
 import * as Navigation from 'src/components/navigation/Navigation';
+import * as MazdaVehicleTiles from 'src/components/mazda-vehicle-tiles/MazdaVehicleTiles';
+import * as MazdaSplit from 'src/components/mazda-split/MazdaSplit';
+import * as MazdaSpacer from 'src/components/mazda-spacer/MazdaSpacer';
+import * as MazdaOwnerTools from 'src/components/mazda-owner-tools/MazdaOwnerTools';
+import * as MazdaModelNav from 'src/components/mazda-model-nav/MazdaModelNav';
+import * as MazdaHero from 'src/components/mazda-hero/MazdaHero';
+import * as MazdaHeader from 'src/components/mazda-header/MazdaHeader';
+import * as MazdaGallery from 'src/components/mazda-gallery/MazdaGallery';
+import * as MazdaFooter from 'src/components/mazda-footer/MazdaFooter';
+import * as MazdaBanner from 'src/components/mazda-banner/MazdaBanner';
 import * as LinkList from 'src/components/link-list/LinkList';
 import * as Image from 'src/components/image/Image';
 import * as IaSupport from 'src/components/ia-support/IaSupport';
@@ -105,6 +115,16 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ArticleHorizontalCard', { ...ArticleHorizontalCard }],
   ['ArticleCard', { ...ArticleCard }],
   ['Navigation', { ...Navigation, componentType: 'client' }],
+  ['MazdaVehicleTiles', { ...MazdaVehicleTiles }],
+  ['MazdaSplit', { ...MazdaSplit }],
+  ['MazdaSpacer', { ...MazdaSpacer }],
+  ['MazdaOwnerTools', { ...MazdaOwnerTools }],
+  ['MazdaModelNav', { ...MazdaModelNav }],
+  ['MazdaHero', { ...MazdaHero }],
+  ['MazdaHeader', { ...MazdaHeader }],
+  ['MazdaGallery', { ...MazdaGallery }],
+  ['MazdaFooter', { ...MazdaFooter }],
+  ['MazdaBanner', { ...MazdaBanner }],
   ['LinkList', { ...LinkList }],
   ['Image', { ...Image }],
   ['IaSupport', { ...IaSupport }],

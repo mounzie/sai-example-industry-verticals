@@ -56,6 +56,7 @@ import { extractMediaUrl } from '@/helpers/extractMediaUrl';
 import { getLinkContent, getLinkField, isNavLevel, isNavRootItem, prepareFields } from '@/helpers/navHelpers';
 import { isParamEnabled } from '@/helpers/isParamEnabled';
 import { Drawer, DrawerTrigger, DrawerContent, DrawerClose } from '@/shadcn/components/ui/drawer';
+import { MazdaEmptyHint, hasText, mazdaChecked, mazdaChildren, useMazdaEditing, mazdaLink, hasLink, hasImage } from 'src/components/non-sitecore/mazdaShared';
 import { IaCarouselControls } from 'src/components/non-sitecore/IaCarouselControls';
 import { IaHeaderBar } from 'src/components/non-sitecore/IaHeaderBar';
 import { filterStyle, generateChartData } from '@/helpers/chartDataHelper';
@@ -460,6 +461,19 @@ const importMap = [
       { name: 'DrawerTrigger', value: DrawerTrigger },
       { name: 'DrawerContent', value: DrawerContent },
       { name: 'DrawerClose', value: DrawerClose },
+    ]
+  },
+  {
+    module: 'src/components/non-sitecore/mazdaShared',
+    exports: [
+      { name: 'MazdaEmptyHint', value: MazdaEmptyHint },
+      { name: 'hasText', value: hasText },
+      { name: 'mazdaChecked', value: mazdaChecked },
+      { name: 'mazdaChildren', value: mazdaChildren },
+      { name: 'useMazdaEditing', value: useMazdaEditing },
+      { name: 'mazdaLink', value: mazdaLink },
+      { name: 'hasLink', value: hasLink },
+      { name: 'hasImage', value: hasImage },
     ]
   },
   {

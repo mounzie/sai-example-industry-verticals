@@ -10,13 +10,13 @@
         "name": "bupa-home-page",
         "path": "/sitecore/content/industry-verticals/bupa-arabia/Home",
         "scope": "ItemAndDescendants",
-        "allowedPushOperations": "CreateAndUpdate"
+        "allowedPushOperations": "CreateOnly"
       },
       {
         "name": "bupa-data",
         "path": "/sitecore/content/industry-verticals/bupa-arabia/Data",
         "scope": "DescendantsOnly",
-        "allowedPushOperations": "CreateAndUpdate"
+        "allowedPushOperations": "CreateOnly"
       },
       {
         "name": "bupa-dictionary",

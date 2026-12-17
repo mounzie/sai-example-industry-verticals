@@ -7,6 +7,9 @@ SharedFields:
 - ID: "ba3f86a2-4a1c-4d78-b63d-91c2779c1b5e"
   Hint: __Sortorder
   Value: "100"
+- ID: "dc68af22-95f7-5368-8781-58952925b778"
+  Hint: Image
+  Value: "<image mediaid=\"{9DEC573F-AA61-474F-BC40-E047D3D75A52}\" alt=\"Mazda Corporate Vision\" />"
 Languages:
 - Language: "en"
   Versions:

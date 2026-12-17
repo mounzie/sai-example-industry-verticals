@@ -7,6 +7,9 @@ SharedFields:
 - ID: "ba3f86a2-4a1c-4d78-b63d-91c2779c1b5e"
   Hint: __Sortorder
   Value: "300"
+- ID: "dc68af22-95f7-5368-8781-58952925b778"
+  Hint: Image
+  Value: "<image mediaid=\"{9B31901A-2A33-4CA4-941A-37960DA3E5B2}\" alt=\"Design concept: Noble Toughness\" />"
 Languages:
 - Language: "en"
   Versions:

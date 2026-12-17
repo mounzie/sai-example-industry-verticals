@@ -17,13 +17,14 @@ interface Fields {
   BackgroundImage: ImageField;
   PrimaryLink: LinkField;
   SecondaryLink: LinkField;
+  TertiaryLink?: LinkField;
 }
 
 export type MazdaBannerProps = ComponentProps & {
   fields: Fields;
 };
 
-/** Full-width banner on a background image: title, copy and up to two buttons */
+/** Full-width banner on a background image: title, copy and up to three buttons */
 export const Default = (props: MazdaBannerProps): JSX.Element => {
   const { styles, RenderingIdentifier: id } = props.params;
   const { fields } = props;
@@ -50,6 +51,9 @@ export const Default = (props: MazdaBannerProps): JSX.Element => {
           )}
           {(hasLink(fields.SecondaryLink) || editing) && (
             <ContentSdkLink field={fields.SecondaryLink} className="mazda-btn mazda-btn--grey" />
+          )}
+          {fields.TertiaryLink && (hasLink(fields.TertiaryLink) || editing) && (
+            <ContentSdkLink field={fields.TertiaryLink} className="mazda-btn mazda-btn--grey" />
           )}
         </div>
       </div>

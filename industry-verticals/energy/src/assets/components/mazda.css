@@ -1206,3 +1206,116 @@
     border: 0;
   }
 }
+
+/* ---------- Feature cards (image + title + teaser, 50/50 lightbox) ---------- */
+.mazda.mazda-feature-cards {
+  padding: 30px 12px 0;
+}
+.mazda .mazda-feature-cards__title {
+  margin: 0 0 30px;
+  text-align: center;
+  font-size: 1.5625rem;
+  font-weight: 700;
+  letter-spacing: var(--mazda-track);
+  text-transform: uppercase;
+}
+.mazda .mazda-feature-cards__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.mazda .mazda-feature-card {
+  text-align: center;
+}
+.mazda .mazda-feature-card__trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.mazda .mazda-feature-card__media {
+  aspect-ratio: 439 / 320;
+  overflow: hidden;
+}
+.mazda .mazda-feature-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.mazda .mazda-feature-card__trigger:hover .mazda-feature-card__image {
+  transform: scale(1.04);
+}
+.mazda .mazda-feature-card__title {
+  margin: 30px 20px 15px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: var(--mazda-track);
+  text-transform: uppercase;
+}
+.mazda .mazda-feature-card__teaser {
+  margin: 0 30px 40px;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+.mazda .mazda-feature-card__modal-fields {
+  margin: 0 20px 30px;
+  padding: 10px;
+  border: 1px dashed var(--mazda-grey);
+  font-size: 0.8125rem;
+  text-align: start;
+}
+.mazda-lightbox--split {
+  padding: 40px;
+}
+.mazda-split-modal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(1100px, 92vw);
+  max-height: 86vh;
+  background: var(--mazda-white);
+  color: var(--mazda-ink);
+}
+.mazda .mazda-split-modal__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mazda-split-modal__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 45px;
+  overflow: auto;
+}
+.mazda .mazda-split-modal__title {
+  margin: 0 0 20px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: var(--mazda-track);
+  text-transform: uppercase;
+}
+.mazda .mazda-split-modal__copy {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+@media (max-width: 767px) {
+  .mazda .mazda-feature-cards__grid,
+  .mazda-split-modal {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Button band ---------- */
+.mazda.mazda-button-band {
+  display: flex;
+  justify-content: center;
+  padding: 45px 20px;
+  background: var(--mazda-white);
+}
+.mazda.mazda-button-band--muted {
+  background: var(--mazda-light);
+}

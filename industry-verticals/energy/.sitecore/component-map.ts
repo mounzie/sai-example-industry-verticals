@@ -53,6 +53,8 @@ import * as MazdaHero from 'src/components/mazda-hero/MazdaHero';
 import * as MazdaHeader from 'src/components/mazda-header/MazdaHeader';
 import * as MazdaGallery from 'src/components/mazda-gallery/MazdaGallery';
 import * as MazdaFooter from 'src/components/mazda-footer/MazdaFooter';
+import * as MazdaFeatureCards from 'src/components/mazda-feature-cards/MazdaFeatureCards';
+import * as MazdaButtonBand from 'src/components/mazda-button-band/MazdaButtonBand';
 import * as MazdaBanner from 'src/components/mazda-banner/MazdaBanner';
 import * as LinkList from 'src/components/link-list/LinkList';
 import * as Image from 'src/components/image/Image';
@@ -131,6 +133,8 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['MazdaHeader', { ...MazdaHeader }],
   ['MazdaGallery', { ...MazdaGallery }],
   ['MazdaFooter', { ...MazdaFooter }],
+  ['MazdaFeatureCards', { ...MazdaFeatureCards }],
+  ['MazdaButtonBand', { ...MazdaButtonBand }],
   ['MazdaBanner', { ...MazdaBanner }],
   ['LinkList', { ...LinkList }],
   ['Image', { ...Image }],

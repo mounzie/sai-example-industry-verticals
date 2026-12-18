@@ -79,6 +79,18 @@ import * as Features from 'src/components/features/Features';
 import * as ContentBlock from 'src/components/content-block/ContentBlock';
 import * as Container from 'src/components/container/Container';
 import * as ColumnSplitter from 'src/components/column-splitter/ColumnSplitter';
+import * as AstonMartinVehicleTiles from 'src/components/aston-martin-vehicle-tiles/AstonMartinVehicleTiles';
+import * as AstonMartinSplit from 'src/components/aston-martin-split/AstonMartinSplit';
+import * as AstonMartinSpacer from 'src/components/aston-martin-spacer/AstonMartinSpacer';
+import * as AstonMartinOwnerTools from 'src/components/aston-martin-owner-tools/AstonMartinOwnerTools';
+import * as AstonMartinModelNav from 'src/components/aston-martin-model-nav/AstonMartinModelNav';
+import * as AstonMartinHero from 'src/components/aston-martin-hero/AstonMartinHero';
+import * as AstonMartinHeader from 'src/components/aston-martin-header/AstonMartinHeader';
+import * as AstonMartinGallery from 'src/components/aston-martin-gallery/AstonMartinGallery';
+import * as AstonMartinFooter from 'src/components/aston-martin-footer/AstonMartinFooter';
+import * as AstonMartinFeatureCards from 'src/components/aston-martin-feature-cards/AstonMartinFeatureCards';
+import * as AstonMartinButtonBand from 'src/components/aston-martin-button-band/AstonMartinButtonBand';
+import * as AstonMartinBanner from 'src/components/aston-martin-banner/AstonMartinBanner';
 import * as ArticleListing from 'src/components/article-listing/ArticleListing';
 import * as ArticleDetails from 'src/components/article-details/ArticleDetails';
 
@@ -159,6 +171,18 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ContentBlock', { ...ContentBlock }],
   ['Container', { ...Container }],
   ['ColumnSplitter', { ...ColumnSplitter }],
+  ['AstonMartinVehicleTiles', { ...AstonMartinVehicleTiles }],
+  ['AstonMartinSplit', { ...AstonMartinSplit }],
+  ['AstonMartinSpacer', { ...AstonMartinSpacer }],
+  ['AstonMartinOwnerTools', { ...AstonMartinOwnerTools }],
+  ['AstonMartinModelNav', { ...AstonMartinModelNav }],
+  ['AstonMartinHero', { ...AstonMartinHero }],
+  ['AstonMartinHeader', { ...AstonMartinHeader }],
+  ['AstonMartinGallery', { ...AstonMartinGallery }],
+  ['AstonMartinFooter', { ...AstonMartinFooter }],
+  ['AstonMartinFeatureCards', { ...AstonMartinFeatureCards }],
+  ['AstonMartinButtonBand', { ...AstonMartinButtonBand }],
+  ['AstonMartinBanner', { ...AstonMartinBanner }],
   ['ArticleListing', { ...ArticleListing }],
   ['ArticleDetails', { ...ArticleDetails }],
 ]);

@@ -2,7 +2,7 @@
  * Aston Martin components: a separate copy of the Mazda component set (same fields), restyled to match
  * astonmartinsaudiarabia.com (captured 18 Dec 2026). The Aston Martin theme block at the end of this file
  * overrides the copied Mazda look. Scoped under .aston-martin, so Mazda styling is not affected.
- * AstonMartinSans / AstonMartinFlare are self-hosted from public/fonts/aston-martin for this demo only.
+ * AstonMartinSans / AstonMartinFlare are self-hosted from src/assets/fonts/aston-martin for this demo only.
  */
 .aston-martin {
   --am-ink: #101010;
@@ -1326,25 +1326,25 @@
  * ===================================================================================== */
 @font-face {
   font-family: 'AstonMartinSans';
-  src: url('/fonts/aston-martin/AstonMartinSans_Lt.woff2') format('woff2');
+  src: url('../fonts/aston-martin/AstonMartinSans_Lt.woff2') format('woff2');
   font-weight: 300;
   font-display: swap;
 }
 @font-face {
   font-family: 'AstonMartinSans';
-  src: url('/fonts/aston-martin/AstonMartinSans_Rg.woff2') format('woff2');
+  src: url('../fonts/aston-martin/AstonMartinSans_Rg.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'AstonMartinSans';
-  src: url('/fonts/aston-martin/AstonMartinSans_Md.woff2') format('woff2');
+  src: url('../fonts/aston-martin/AstonMartinSans_Md.woff2') format('woff2');
   font-weight: 500 700;
   font-display: swap;
 }
 @font-face {
   font-family: 'AstonMartinFlare';
-  src: url('/fonts/aston-martin/AstonMartinFlare_Rg.woff2') format('woff2');
+  src: url('../fonts/aston-martin/AstonMartinFlare_Rg.woff2') format('woff2');
   font-weight: 400 700;
   font-display: swap;
 }
@@ -1840,4 +1840,19 @@
     font-size: 28px;
     line-height: 40px;
   }
+}
+
+/* Hero text is white on the photo; the theme's base colour must not win here */
+.aston-martin.am-hero {
+  color: var(--am-white);
+}
+.aston-martin.am-hero .am-hero__title,
+.aston-martin.am-hero .am-hero__pre-title {
+  color: var(--am-white);
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+}
+.aston-martin.am-hero .am-hero__pre-title {
+  text-transform: uppercase;
 }

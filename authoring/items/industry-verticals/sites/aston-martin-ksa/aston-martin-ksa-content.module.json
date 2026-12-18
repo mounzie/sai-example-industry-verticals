@@ -11,12 +11,6 @@
         "path": "/sitecore/content/industry-verticals/aston-martin-ksa/Data",
         "scope": "DescendantsOnly",
         "allowedPushOperations": "CreateOnly"
-      },
-      {
-        "name": "site-presentation",
-        "path": "/sitecore/content/industry-verticals/aston-martin-ksa/Presentation",
-        "scope": "DescendantsOnly",
-        "allowedPushOperations": "CreateAndUpdate"
       }
     ]
   }

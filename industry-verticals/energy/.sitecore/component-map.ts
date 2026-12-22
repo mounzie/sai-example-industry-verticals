@@ -29,6 +29,7 @@ import * as SitecoreNationFeeAndTime from 'src/components/sitecorenation-fee-and
 import * as SitecoreNationContentBody from 'src/components/sitecorenation-content-body/SitecoreNationContentBody';
 import * as SitecoreNationConsentBanner from 'src/components/sitecorenation-consent-banner/SitecoreNationConsentBanner';
 import * as SitecoreNationAudiencePanel from 'src/components/sitecorenation-audience-panel/SitecoreNationAudiencePanel';
+import * as SitecoreNationAudienceHero from 'src/components/sitecorenation-audience-hero/SitecoreNationAudienceHero';
 import * as SelectedArticles from 'src/components/selected-articles/SelectedArticles';
 import * as SectionWrapper from 'src/components/section-wrapper/SectionWrapper';
 import * as SearchResults from 'src/components/search-results/SearchResults';
@@ -136,6 +137,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['SitecoreNationContentBody', { ...SitecoreNationContentBody }],
   ['SitecoreNationConsentBanner', { ...SitecoreNationConsentBanner }],
   ['SitecoreNationAudiencePanel', { ...SitecoreNationAudiencePanel }],
+  ['SitecoreNationAudienceHero', { ...SitecoreNationAudienceHero }],
   ['SelectedArticles', { ...SelectedArticles }],
   ['SectionWrapper', { ...SectionWrapper }],
   ['SearchResults', { ...SearchResults }],

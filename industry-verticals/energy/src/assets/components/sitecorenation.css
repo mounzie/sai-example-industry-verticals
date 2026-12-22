@@ -945,11 +945,91 @@
   font-family: inherit !important;
 }
 
-.sitecorenation .sn-native-form .global-input-wrapper.global-input-wrapper.global-input-wrapper {
-  background: var(--sn-white);
-  border: 1px solid var(--sn-muted);
-  border-radius: 8px;
+.sitecorenation .sn-native-form :is(.main-form-wrapper, form, .form-page) {
+  width: 100%;
+}
+
+/* The hosted form ships its own left-to-right, inline-styled layout; these rules follow the page */
+.sitecorenation .sn-native-form form .component.component.component {
+  padding: 0 0 20px !important;
+}
+
+.sitecorenation .sn-native-form .global-input-label.global-input-label.global-input-label {
+  color: var(--sn-navy);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-align: start;
+}
+
+.sitecorenation .sn-native-form .form-input-wrapper-div.form-input-wrapper-div {
+  background: none !important;
+  border: 0 !important;
+}
+
+.sitecorenation
+  .sn-native-form
+  input.global-input-element.global-input-element.global-input-element {
+  background: var(--sn-white) !important;
+  border: 1px solid var(--sn-muted) !important;
+  border-radius: 8px !important;
+  box-sizing: border-box;
+  color: var(--sn-navy);
+  flex: none;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  height: 48px;
   min-height: 48px;
+  padding: 10px 14px;
+  text-align: start;
+  width: 100%;
+}
+
+.sitecorenation
+  .sn-native-form
+  input.global-input-element.global-input-element.global-input-element:focus-visible {
+  outline: 3px solid var(--sn-action) !important;
+  outline-offset: 2px;
+}
+
+.sitecorenation .sn-native-form input.global-input-element::placeholder {
+  color: var(--sn-muted) !important;
+  opacity: 1;
+}
+
+.sitecorenation .sn-native-form .global-input-description.global-input-description,
+.sitecorenation .sn-native-form .limit-counter.limit-counter {
+  color: var(--sn-muted) !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  padding: 4px 0 0;
+  text-align: start;
+}
+
+.sitecorenation .sn-native-form .limit-counter.limit-counter {
+  display: none;
+}
+
+.sitecorenation .sn-native-form .form-input-error-message.form-input-error-message {
+  color: var(--sn-error) !important;
+  font-size: 14px !important;
+  margin-top: 4px;
+}
+
+.sitecorenation .sn-native-form .form-select-option-container {
+  text-align: start;
+}
+
+.sitecorenation .sn-native-form .form-select-option {
+  align-items: center;
+  display: flex;
+  font-size: 16px !important;
+  min-height: 44px;
+}
+
+.sitecorenation .sn-native-form .form-input-select-element .mdi {
+  inset-inline-end: 14px !important;
+  inset-inline-start: auto !important;
 }
 
 .sitecorenation .sn-native-form .submit-button.submit-button.submit-button {

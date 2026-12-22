@@ -1,8 +1,5 @@
 import { JSX } from 'react';
-import {
-  RichText as ContentSdkRichText,
-  Text as ContentSdkText,
-} from '@sitecore-content-sdk/nextjs';
+import { RichText as ContentSdkRichText } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import {
   plain,
@@ -24,7 +21,7 @@ export type SitecoreNationContentBodyProps = ComponentProps & {
   }>;
 };
 
-/** C09: service summary with sector and audience, article body, or the page summary */
+/** C09: service summary with sector and audience, article body, or a way back to the services (the hero shows the summary) */
 export const Default = (props: SitecoreNationContentBodyProps): JSX.Element | null => {
   const { styles, RenderingIdentifier: id } = props.params;
   const page = props.fields?.data?.contextItem;
@@ -69,12 +66,9 @@ export const Default = (props: SitecoreNationContentBodyProps): JSX.Element | nu
           </>
         )}
         {!service && !news && (
-          <>
-            <ContentSdkText tag="p" field={page?.summary?.jsonValue} editable={false} />
-            <SnAnchor href="/services" className="sn-button sn-button--secondary">
-              {t('nav.services')}
-            </SnAnchor>
-          </>
+          <SnAnchor href="/services" className="sn-button sn-button--secondary">
+            {t('nav.services')}
+          </SnAnchor>
         )}
       </div>
     </section>

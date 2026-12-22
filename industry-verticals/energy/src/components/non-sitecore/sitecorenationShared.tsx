@@ -73,7 +73,7 @@ export const useRoute = () => {
   const { defaultLocale } = useRouter();
   const locale = page.locale || defaultLocale || 'ar-SA';
   const itemPath = page.layout?.sitecore?.context?.itemPath;
-  const current = stripLocale(typeof itemPath === 'string' ? itemPath : '/');
+  const current = stripLocale(typeof itemPath === 'string' ? itemPath.split('?')[0] : '/');
   const url = useCallback(
     (path: string, language: string = locale): string => {
       if (/^(https?:|mailto:|tel:|#)/i.test(path)) return path;

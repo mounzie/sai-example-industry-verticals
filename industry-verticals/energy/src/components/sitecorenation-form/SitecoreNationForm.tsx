@@ -243,6 +243,7 @@ const FeedbackForm = (): JSX.Element => {
  */
 const NativeForm = (props: SitecoreNationFormProps & { formId: string }): JSX.Element => {
   const { url, locale } = useRoute();
+  const t = useT();
   const box = useRef<HTMLDivElement>(null);
   const success = linkTarget({ jsonValue: props.fields?.SuccessLink });
   const target = success && url(success);
@@ -258,6 +259,34 @@ const NativeForm = (props: SitecoreNationFormProps & { formId: string }): JSX.El
     element.addEventListener('form:engage', onEngage);
     return () => element.removeEventListener('form:engage', onEngage);
   }, [target]);
+
+  // The hosted form adds fixed English helper text for screen readers; keep only the authored labels
+  useEffect(() => {
+    const element = box.current;
+    if (!element) return;
+    const tidy = () => {
+      element
+        .querySelectorAll('button[aria-label="Submits the form"]')
+        .forEach((button) => button.removeAttribute('aria-label'));
+      element.querySelectorAll('.global-input-label .a11y-visible').forEach((text) => {
+        if (/Max \d+ characters/.test(text.textContent ?? '')) text.remove();
+      });
+      const live = element.querySelector('#errors-live-region');
+      const walker = live && document.createTreeWalker(live, NodeFilter.SHOW_TEXT);
+      while (walker?.nextNode()) {
+        const node = walker.currentNode;
+        if (node.nodeValue?.includes('The following errors occured:'))
+          node.nodeValue = node.nodeValue.replace(
+            'The following errors occured:',
+            t('form.errorSummary')
+          );
+      }
+    };
+    const observer = new MutationObserver(tidy);
+    observer.observe(element, { childList: true, subtree: true });
+    tidy();
+    return () => observer.disconnect();
+  }, [t]);
 
   return (
     <div ref={box}>

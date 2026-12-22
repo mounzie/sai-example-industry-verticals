@@ -16,6 +16,8 @@ interface RouteFields {
   [key: string]: unknown;
   Title?: Field;
   metadataTitle?: Field;
+  MetaTitle?: Field;
+  MetaDescription?: Field;
   metadataKeywords?: Field;
   metadataDescription?: Field;
   pageSummary?: Field;
@@ -41,12 +43,19 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
   }, [language, dir]);
 
   const metaDescription =
-    fields?.metadataDescription?.value?.toString() || fields?.pageSummary?.value?.toString() || '';
+    fields?.MetaDescription?.value?.toString() ||
+    fields?.metadataDescription?.value?.toString() ||
+    fields?.pageSummary?.value?.toString() ||
+    '';
   const metaKeywords = fields?.metadataKeywords?.value?.toString() || '';
-  const ogTitle = fields?.metadataTitle?.value?.toString() || 'Page';
+  const ogTitle =
+    fields?.MetaTitle?.value?.toString() || fields?.metadataTitle?.value?.toString() || 'Page';
   const ogImage = fields?.ogImage?.value?.src;
   const ogDescription =
-    fields?.metadataDescription?.value?.toString() || fields?.pageSummary?.value?.toString() || '';
+    fields?.MetaDescription?.value?.toString() ||
+    fields?.metadataDescription?.value?.toString() ||
+    fields?.pageSummary?.value?.toString() ||
+    '';
   const currentPath = router.asPath;
   const ogUrl = `${process.env.NEXT_PUBLIC_BASE_URL || ''}${currentPath}`;
 
@@ -55,7 +64,9 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
       <Scripts />
       <SitecoreStyles layoutData={layout} />
       <Head>
-        <title>{fields?.Title?.value?.toString() || 'Page'}</title>
+        <title>
+          {fields?.MetaTitle?.value?.toString() || fields?.Title?.value?.toString() || 'Page'}
+        </title>
         <link rel="icon" href="/favicon.ico" />
         {metaDescription && <meta name="description" content={metaDescription} />}
         {metaKeywords && <meta name="keywords" content={metaKeywords} />}

@@ -1,6 +1,7 @@
 import { useEffect, JSX } from 'react';
 import { SitecorePageProps, initContentSdk } from '@sitecore-content-sdk/nextjs';
 import config from 'sitecore.config';
+import { consentRequired, readConsent } from 'lib/consent';
 import { eventsPlugin } from '@sitecore-content-sdk/events';
 import { analyticsBrowserAdapter, analyticsPlugin } from '@sitecore-content-sdk/analytics-core';
 
@@ -24,6 +25,8 @@ const Bootstrap = (props: SitecorePageProps): JSX.Element | null => {
       console.debug('Browser Events SDK is not initialized in development environment');
     } else if (!mode.isNormal) {
       console.debug('Browser Events SDK is not initialized in edit and preview modes');
+    } else if (consentRequired && readConsent() !== 'accept') {
+      console.debug('Browser Events SDK is not initialized: the visitor has not accepted cookies');
     } else {
       if (config.api.edge?.clientContextId) {
         initContentSdk({

@@ -10,6 +10,7 @@ import {
 import sites from '.sitecore/sites.json';
 import scConfig from 'sitecore.config';
 import client from 'lib/sitecore-client';
+import { CONSENT_COOKIE, consentRequired } from 'lib/consent';
 
 export default function proxy(req: NextRequest, event: NextFetchEvent) {
   // PreviewProxy authorizes preview requests
@@ -66,7 +67,8 @@ export default function proxy(req: NextRequest, event: NextFetchEvent) {
     // Certain paths are ignored by default (e.g. Next.js API routes), but you may wish to disable more.
     // By default it is disabled while in development mode.
     // This is an important performance consideration since Next.js Edge proxy runs on every request
-    skip: () => false,
+    // Hosts that require consent keep the original content until the visitor accepts.
+    skip: (request) => consentRequired && request?.cookies.get(CONSENT_COOKIE)?.value !== 'accept',
     // This is an example of how to provide geo data for personalization.
     // The provided callback will be called on each request to extract geo data.
     // extractGeoDataCb: () => {

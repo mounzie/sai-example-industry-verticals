@@ -14,6 +14,21 @@ import * as SmcUpNext from 'src/components/smc-up-next/SmcUpNext';
 import * as SmcQuickLinks from 'src/components/smc-quick-links/SmcQuickLinks';
 import * as SmcLiveHero from 'src/components/smc-live-hero/SmcLiveHero';
 import * as SmcHostCard from 'src/components/smc-host-card/SmcHostCard';
+import * as SitecoreNationSteps from 'src/components/sitecorenation-steps/SitecoreNationSteps';
+import * as SitecoreNationServiceSearch from 'src/components/sitecorenation-service-search/SitecoreNationServiceSearch';
+import * as SitecoreNationServiceCard from 'src/components/sitecorenation-service-card/SitecoreNationServiceCard';
+import * as SitecoreNationSectorCards from 'src/components/sitecorenation-sector-cards/SitecoreNationSectorCards';
+import * as SitecoreNationRequirements from 'src/components/sitecorenation-requirements/SitecoreNationRequirements';
+import * as SitecoreNationQuickActions from 'src/components/sitecorenation-quick-actions/SitecoreNationQuickActions';
+import * as SitecoreNationNewsCards from 'src/components/sitecorenation-news-cards/SitecoreNationNewsCards';
+import * as SitecoreNationHero from 'src/components/sitecorenation-hero/SitecoreNationHero';
+import * as SitecoreNationHeader from 'src/components/sitecorenation-header/SitecoreNationHeader';
+import * as SitecoreNationForm from 'src/components/sitecorenation-form/SitecoreNationForm';
+import * as SitecoreNationFooter from 'src/components/sitecorenation-footer/SitecoreNationFooter';
+import * as SitecoreNationFeeAndTime from 'src/components/sitecorenation-fee-and-time/SitecoreNationFeeAndTime';
+import * as SitecoreNationContentBody from 'src/components/sitecorenation-content-body/SitecoreNationContentBody';
+import * as SitecoreNationConsentBanner from 'src/components/sitecorenation-consent-banner/SitecoreNationConsentBanner';
+import * as SitecoreNationAudiencePanel from 'src/components/sitecorenation-audience-panel/SitecoreNationAudiencePanel';
 import * as SelectedArticles from 'src/components/selected-articles/SelectedArticles';
 import * as SectionWrapper from 'src/components/section-wrapper/SectionWrapper';
 import * as SearchResults from 'src/components/search-results/SearchResults';
@@ -106,6 +121,21 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['SmcQuickLinks', { ...SmcQuickLinks }],
   ['SmcLiveHero', { ...SmcLiveHero }],
   ['SmcHostCard', { ...SmcHostCard }],
+  ['SitecoreNationSteps', { ...SitecoreNationSteps }],
+  ['SitecoreNationServiceSearch', { ...SitecoreNationServiceSearch }],
+  ['SitecoreNationServiceCard', { ...SitecoreNationServiceCard }],
+  ['SitecoreNationSectorCards', { ...SitecoreNationSectorCards }],
+  ['SitecoreNationRequirements', { ...SitecoreNationRequirements }],
+  ['SitecoreNationQuickActions', { ...SitecoreNationQuickActions }],
+  ['SitecoreNationNewsCards', { ...SitecoreNationNewsCards }],
+  ['SitecoreNationHero', { ...SitecoreNationHero }],
+  ['SitecoreNationHeader', { ...SitecoreNationHeader }],
+  ['SitecoreNationForm', { ...SitecoreNationForm }],
+  ['SitecoreNationFooter', { ...SitecoreNationFooter }],
+  ['SitecoreNationFeeAndTime', { ...SitecoreNationFeeAndTime }],
+  ['SitecoreNationContentBody', { ...SitecoreNationContentBody }],
+  ['SitecoreNationConsentBanner', { ...SitecoreNationConsentBanner }],
+  ['SitecoreNationAudiencePanel', { ...SitecoreNationAudiencePanel }],
   ['SelectedArticles', { ...SelectedArticles }],
   ['SectionWrapper', { ...SectionWrapper }],
   ['SearchResults', { ...SearchResults }],

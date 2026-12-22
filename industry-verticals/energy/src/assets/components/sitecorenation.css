@@ -426,6 +426,11 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* Components dropped in the grid carry the page's col-12 class, which would pin them to line 12 */
+.sn-grid > * {
+  grid-column: auto !important;
+}
+
 .sn-card {
   background: var(--sn-white);
   border: 1px solid var(--sn-line);

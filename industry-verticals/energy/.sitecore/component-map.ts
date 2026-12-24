@@ -95,6 +95,31 @@ import * as Features from 'src/components/features/Features';
 import * as ContentBlock from 'src/components/content-block/ContentBlock';
 import * as Container from 'src/components/container/Container';
 import * as ColumnSplitter from 'src/components/column-splitter/ColumnSplitter';
+import * as AvercoreTimeline from 'src/components/avercore-timeline/AvercoreTimeline';
+import * as AvercoreTheme from 'src/components/avercore-theme/AvercoreTheme';
+import * as AvercoreTestDrive from 'src/components/avercore-test-drive/AvercoreTestDrive';
+import * as AvercoreStoryPanel from 'src/components/avercore-story-panel/AvercoreStoryPanel';
+import * as AvercoreSpecifications from 'src/components/avercore-specifications/AvercoreSpecifications';
+import * as AvercoreSizeOverlay from 'src/components/avercore-size-overlay/AvercoreSizeOverlay';
+import * as AvercoreShowroomFinder from 'src/components/avercore-showroom-finder/AvercoreShowroomFinder';
+import * as AvercoreRangeGrid from 'src/components/avercore-range-grid/AvercoreRangeGrid';
+import * as AvercoreQuestions from 'src/components/avercore-questions/AvercoreQuestions';
+import * as AvercorePersonalisedBanner from 'src/components/avercore-personalised-banner/AvercorePersonalisedBanner';
+import * as AvercoreOfferCards from 'src/components/avercore-offer-cards/AvercoreOfferCards';
+import * as AvercoreMonthlyMatch from 'src/components/avercore-monthly-match/AvercoreMonthlyMatch';
+import * as AvercoreModelStage from 'src/components/avercore-model-stage/AvercoreModelStage';
+import * as AvercoreLaunchRace from 'src/components/avercore-launch-race/AvercoreLaunchRace';
+import * as AvercoreHero from 'src/components/avercore-hero/AvercoreHero';
+import * as AvercoreHeader from 'src/components/avercore-header/AvercoreHeader';
+import * as AvercoreGallery from 'src/components/avercore-gallery/AvercoreGallery';
+import * as AvercoreFooter from 'src/components/avercore-footer/AvercoreFooter';
+import * as AvercoreFinder from 'src/components/avercore-finder/AvercoreFinder';
+import * as AvercoreFinanceStudio from 'src/components/avercore-finance-studio/AvercoreFinanceStudio';
+import * as AvercoreEquipment from 'src/components/avercore-equipment/AvercoreEquipment';
+import * as AvercoreElectricTrip from 'src/components/avercore-electric-trip/AvercoreElectricTrip';
+import * as AvercoreConsentBanner from 'src/components/avercore-consent-banner/AvercoreConsentBanner';
+import * as AvercoreCompareDeck from 'src/components/avercore-compare-deck/AvercoreCompareDeck';
+import * as AvercoreCallToAction from 'src/components/avercore-call-to-action/AvercoreCallToAction';
 import * as AstonMartinVehicleTiles from 'src/components/aston-martin-vehicle-tiles/AstonMartinVehicleTiles';
 import * as AstonMartinSplit from 'src/components/aston-martin-split/AstonMartinSplit';
 import * as AstonMartinSpacer from 'src/components/aston-martin-spacer/AstonMartinSpacer';
@@ -203,6 +228,31 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ContentBlock', { ...ContentBlock }],
   ['Container', { ...Container }],
   ['ColumnSplitter', { ...ColumnSplitter }],
+  ['AvercoreTimeline', { ...AvercoreTimeline }],
+  ['AvercoreTheme', { ...AvercoreTheme }],
+  ['AvercoreTestDrive', { ...AvercoreTestDrive }],
+  ['AvercoreStoryPanel', { ...AvercoreStoryPanel }],
+  ['AvercoreSpecifications', { ...AvercoreSpecifications }],
+  ['AvercoreSizeOverlay', { ...AvercoreSizeOverlay }],
+  ['AvercoreShowroomFinder', { ...AvercoreShowroomFinder }],
+  ['AvercoreRangeGrid', { ...AvercoreRangeGrid }],
+  ['AvercoreQuestions', { ...AvercoreQuestions }],
+  ['AvercorePersonalisedBanner', { ...AvercorePersonalisedBanner }],
+  ['AvercoreOfferCards', { ...AvercoreOfferCards }],
+  ['AvercoreMonthlyMatch', { ...AvercoreMonthlyMatch }],
+  ['AvercoreModelStage', { ...AvercoreModelStage }],
+  ['AvercoreLaunchRace', { ...AvercoreLaunchRace }],
+  ['AvercoreHero', { ...AvercoreHero }],
+  ['AvercoreHeader', { ...AvercoreHeader }],
+  ['AvercoreGallery', { ...AvercoreGallery }],
+  ['AvercoreFooter', { ...AvercoreFooter }],
+  ['AvercoreFinder', { ...AvercoreFinder }],
+  ['AvercoreFinanceStudio', { ...AvercoreFinanceStudio }],
+  ['AvercoreEquipment', { ...AvercoreEquipment }],
+  ['AvercoreElectricTrip', { ...AvercoreElectricTrip }],
+  ['AvercoreConsentBanner', { ...AvercoreConsentBanner }],
+  ['AvercoreCompareDeck', { ...AvercoreCompareDeck }],
+  ['AvercoreCallToAction', { ...AvercoreCallToAction }],
   ['AstonMartinVehicleTiles', { ...AstonMartinVehicleTiles }],
   ['AstonMartinSplit', { ...AstonMartinSplit }],
   ['AstonMartinSpacer', { ...AstonMartinSpacer }],

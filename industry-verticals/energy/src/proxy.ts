@@ -1,4 +1,4 @@
-import { NextFetchEvent, type NextRequest } from 'next/server';
+import { NextFetchEvent, NextResponse, type NextRequest } from 'next/server';
 import {
   defineProxy,
   MultisiteProxy,
@@ -7,12 +7,17 @@ import {
   BotTrackingProxy,
   PreviewProxy,
 } from '@sitecore-content-sdk/nextjs/proxy';
-import sites from '.sitecore/sites.json';
+import sites, { isBlockedRequest } from 'lib/site-lock';
 import scConfig from 'sitecore.config';
 import client from 'lib/sitecore-client';
 import { CONSENT_COOKIE, consentRequired } from 'lib/consent';
 
 export default function proxy(req: NextRequest, event: NextFetchEvent) {
+  // Public demo hosts are locked to one site
+  if (isBlockedRequest(req.nextUrl)) {
+    return new NextResponse('Not found', { status: 404 });
+  }
+
   // PreviewProxy authorizes preview requests
   const preview = new PreviewProxy({
     client: client,

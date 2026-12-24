@@ -1,6 +1,6 @@
 import { useEffect, JSX } from 'react';
 import { GetStaticPaths, GetStaticProps } from 'next';
-import sites from '.sitecore/sites.json';
+import sites, { isAllowedSite } from 'lib/site-lock';
 import NotFound from 'src/NotFound';
 import Layout from 'src/Layout';
 import { SitecorePageProps, StaticPath, SiteInfo } from '@sitecore-content-sdk/nextjs';
@@ -77,6 +77,10 @@ export const getStaticProps: GetStaticProps = async (context) => {
     page = context.preview
       ? await client.getPreview(context.previewData)
       : await client.getPage(path, { locale: context.locale });
+  }
+  // Public demo hosts are locked to one site
+  if (page && !isAllowedSite(page.siteName)) {
+    return { notFound: true, revalidate: 5 };
   }
   if (page) {
     props = {

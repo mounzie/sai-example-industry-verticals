@@ -1,5 +1,8 @@
 const path = require('path');
 
+// Public demo hosts are locked to one site (see src/lib/site-lock.ts)
+const lockedSite = process.env.NEXT_PUBLIC_LOCK_SITE;
+
 /**
  * @type {import('next').NextConfig}
  */
@@ -51,8 +54,20 @@ const nextConfig = {
     ],
   },
 
+  // Keep fictional demo brands out of search engines
+  async headers() {
+    return lockedSite
+      ? [
+          {
+            source: '/:path*',
+            headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
+          },
+        ]
+      : [];
+  },
+
   async rewrites() {
-    return [
+    const afterFiles = [
       // healthz check
       {
         source: '/healthz',
@@ -74,6 +89,9 @@ const nextConfig = {
         destination: '/api/editing/feaas/render',
       },
     ];
+    // Editing endpoints are not needed on a locked public host
+    const beforeFiles = lockedSite ? [{ source: '/api/editing/:path*', destination: '/404' }] : [];
+    return { beforeFiles, afterFiles, fallback: [] };
   },
 
   webpack: (config, options) => {
